@@ -9,18 +9,29 @@ const typeText = document.getElementById("typeText");
 const music = document.getElementById("bgMusic");
 
 /* 🔐 Unlock + Start Music */
+/* 🔐 Unlock + Case-Insensitive Password */
+
 unlockBtn.addEventListener("click", function(){
-    if(document.getElementById("pass").value === "love123"){
-        document.getElementById("lockScreen").style.opacity="0";
+
+    const entered = document.getElementById("pass").value.trim().toLowerCase();
+    const correctPassword = "thighs";
+
+    if(entered === correctPassword){
+
+        document.getElementById("lockScreen").style.opacity = "0";
+
         setTimeout(()=>{
-            document.getElementById("lockScreen").style.display="none";
-            main.style.display="block";
+            document.getElementById("lockScreen").style.display = "none";
+            main.style.display = "block";
             music.play().catch(()=>{});
         },800);
+
     } else {
-        alert("Wrong Password 💔");
+        alert("Wrong password 😘 Try again...");
     }
+
 });
+
 
 /* 💌 Typewriter Letter */
 const message = `I love you deeply.
@@ -122,3 +133,4 @@ function animate(){
         }
     });
 }
+
